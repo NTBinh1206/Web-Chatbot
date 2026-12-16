@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập quản trị</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-page">
+  <!-- ===== PHẦN 5 – Đăng nhập admin ===== -->
+  <form id="login-form" class="login-box">
+    <h1>Đăng nhập quản trị</h1>
+    <label>Tên đăng nhập <input name="username" required></label>
+    <label>Mật khẩu <input name="password" type="password" required></label>
+    <p id="login-error" class="error"></p>
+    <button type="submit">Đăng nhập</button>
+  </form>
+
+  <script>
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const errorEl = document.getElementById('login-error');
+      errorEl.textContent = '';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: form.username.value, password: form.password.value }),
+        });
+        const data = await res.json();
+        if (!res.ok) { errorEl.textContent = data.error; return; }
+        location.href = '/admin/index.html';
+      } catch {
+        errorEl.textContent = 'Không kết nối được máy chủ';
+      }
+    };
+  </script>
+</body>
+</html>

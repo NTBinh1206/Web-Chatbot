@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- ===== PHẦN 5 – Khung trang quản trị =====
+       Menu bên trái, nội dung bên phải. Mỗi mục là một <section>, admin.js ẩn/hiện theo menu. -->
+  <aside class="sidebar">
+    <h2>Quản trị</h2>
+    <a href="#faqs">FAQ</a>
+    <a href="#products">Sản phẩm</a>
+    <a href="#chats">Lịch sử chat</a>
+    <a href="#settings">Cài đặt bot</a>
+    <button id="logout-btn" type="button">Đăng xuất</button>
+  </aside>
+
+  <main class="content">
+    <section id="faqs">
+      <h1>Câu hỏi thường gặp (FAQ)</h1>
+      <!-- TODO (Phần 5): nút Thêm, form thêm/sửa, nút Sửa/Xóa trên từng dòng -->
+      <table>
+        <thead><tr><th>ID</th><th>Câu hỏi</th><th>Câu trả lời</th></tr></thead>
+        <tbody id="faq-rows"></tbody>
+      </table>
+    </section>
+
+    <section id="products">
+      <h1>Sản phẩm</h1>
+      <p>TODO (Phần 5): bảng sản phẩm, thêm/sửa/xóa, tải ảnh.</p>
+    </section>
+
+    <section id="chats">
+      <h1>Lịch sử chat</h1>
+      <p>TODO (Phần 5): danh sách cuộc chat, bấm để xem tin nhắn.</p>
+    </section>
+
+    <section id="settings">
+      <h1>Cài đặt bot</h1>
+      <p>TODO (Phần 5): form sửa tên bot, lời chào, hotline.</p>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
